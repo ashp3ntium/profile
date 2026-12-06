@@ -1971,8 +1971,18 @@
         !window.matchMedia("(prefers-reduced-motion: reduce)").matches
       ) {
         const source = video.querySelector("source");
+        video.loop = true;
+        video.addEventListener("ended", () => {
+          video.currentTime = 0;
+          video.play().catch((error) => {
+            console.error("Unable to restart the profile background video.", error);
+          });
+        });
         source.src = source.dataset.src;
         video.load();
+        video.play().catch((error) => {
+          console.error("Unable to play the profile background video.", error);
+        });
       } else {
         video.remove();
       }
